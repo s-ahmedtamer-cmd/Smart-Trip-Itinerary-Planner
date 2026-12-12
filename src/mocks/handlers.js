@@ -1,0 +1,1 @@
+export const mockHandlers = { latencyRange: [300, 700], supportedErrors: [500, 409], defaultFailure: 'none' }

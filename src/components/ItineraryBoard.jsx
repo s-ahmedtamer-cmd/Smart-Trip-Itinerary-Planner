@@ -1,0 +1,5 @@
+import { useMemo } from 'react'
+import DayColumn from './DayColumn'
+import { filterActivities } from '../utils/helpers'
+import { useTrip } from '../context/TripProvider'
+export default function ItineraryBoard({ filters, actions }) { const { state, preferences } = useTrip(); const filtered = useMemo(() => filterActivities(state.activities, filters), [state.activities, filters]); const days = state.days.filter((day) => !day.archived); return <div className="grid items-start gap-4 xl:grid-cols-3 md:grid-cols-2">{days.map((day) => <DayColumn key={day.id} day={day} activities={filtered.filter((item) => item.dayId === day.id)} currency={preferences.currency} {...actions}/>)}{!days.length && <div className="surface rounded-3xl p-10 text-center"><h2 className="text-xl font-bold">Your itinerary is empty</h2><p className="muted mt-2">Add a day to start planning your trip.</p></div>}{filtered.length === 0 && state.activities.length > 0 && <div className="surface rounded-3xl p-8 text-center md:col-span-2 xl:col-span-3"><p className="font-semibold">No activities match these filters</p><p className="muted mt-1 text-sm">Try another search or category.</p></div>}</div> }

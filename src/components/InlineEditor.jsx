@@ -1,0 +1,2 @@
+import { useState } from 'react'
+export default function InlineEditor({ value, onSave, onCancel }) { const [text, setText] = useState(value); return <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) onSave(text.trim()) }}><input autoFocus value={text} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1 rounded-lg border px-2 py-1 text-sm" aria-label="Day name"/><button className="text-sm font-semibold text-indigo-600">Save</button><button type="button" onClick={onCancel} className="text-sm muted">Cancel</button></form> }

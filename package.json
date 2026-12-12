@@ -1,0 +1,9 @@
+{
+  "name": "smart-trip-itinerary-planner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev":"vite", "build":"vite build", "lint":"eslint .", "preview":"vite preview", "seed":"node scripts/seedData.js"},
+  "dependencies": {"@vitejs/plugin-react":"latest", "vite":"latest", "react":"latest", "react-dom":"latest", "tailwindcss":"latest", "@tailwindcss/vite":"latest"},
+  "devDependencies": {"eslint":"latest", "eslint-plugin-react":"latest", "eslint-plugin-react-hooks":"latest", "eslint-plugin-jsx-a11y":"latest", "prettier":"latest", "globals":"latest"}
+}
