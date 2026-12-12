@@ -1,0 +1,1 @@
+export default function Toast({ toast }) { if (!toast) return null; return <div role="status" aria-live="polite" className={`toast-enter fixed bottom-5 right-5 z-[80] max-w-sm rounded-2xl px-5 py-4 text-white shadow-xl ${toast.type === 'error' ? 'bg-rose-600' : 'bg-slate-900'}`}>{toast.message}</div> }
